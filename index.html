@@ -38,9 +38,9 @@ header{display:flex;justify-content:space-between;align-items:center;gap:12px;ma
 <main>
 <section data-t="hoy">
 <div class="card" id="mini"><div class="mt"><div><p>Sin vapear</p><p class="n" id="mtime"></p></div><button id="mgo">Ver más</button></div><div class="mom"><b id="momh"></b><p id="momt"></p></div><button class="go" id="mcrave" style="width:100%">Tengo ganas</button></div>
-<div class="card" id="tune"><h3>¿Cómo estoy ahora?</h3><p style="font-weight:600;margin-bottom:8px">Mi energía</p><div class="chips" id="ens"></div><p style="font-weight:600;margin:16px 0 8px">Lo que más necesito</p><div class="chips" id="needs"></div><div class="mom" id="care" style="margin-bottom:0"><b id="careh"></b><p id="caret"></p><div class="chips" style="margin-top:12px"><button class="go" id="cared"></button><button id="careo">Otra idea</button></div></div></div>
+<div class="card" id="tune"><h3>¿Cómo estoy ahora?</h3><p style="font-weight:600;margin-bottom:8px">Mi energía</p><div class="chips" id="ens"></div><p style="font-weight:600;margin:16px 0 8px">Lo que más necesito</p><div class="chips" id="needs"></div><div class="mom" id="tcare" style="margin-bottom:0"><b id="careh"></b><p id="caret"></p><div class="chips" style="margin-top:12px"><button class="go" id="cared"></button><button id="careo">Otra idea</button></div></div></div>
 <div class="card" id="tip"></div>
-<div class="card"><h3 id="dt"></h3><svg class="flw" id="fday" viewBox="0 0 340 270" role="img"></svg><p id="dm" style="text-align:center"></p></div>
+<div class="card"><h3 id="dt"></h3><svg class="flw" id="flday" viewBox="0 0 340 270" role="img"></svg><p id="dm" style="text-align:center"></p></div>
 <div class="card"><h3 id="mh">¿Cómo ha ido el día?</h3><div class="faces" id="faces"></div></div>
 <div class="pair"><div class="card"><h3>Dormí</h3><div class="step"><button id="sm" aria-label="Media hora menos">−</button><span class="n" id="sl">–</span><button id="sp" aria-label="Media hora más">+</button></div><p class="sm" style="margin-top:8px">horas</p></div>
 <div class="card"><h3><label for="xsteps">Pasos</label></h3><input id="xsteps" data-n="steps" type="number" inputmode="numeric" min="0" max="100000" placeholder="–"><div class="bar" id="sbar"><i></i></div><p class="sm" id="sgoal"></p></div></div>
@@ -293,7 +293,7 @@ function flower(id,v,lab){const A=[['middle',170,18],['start',252,82],['start',2
   $(id).innerHTML=v.map((x,i)=>{const l=30+66*x;return`<path class="${x>0?'on':''}" transform="translate(170 140) rotate(${i*60})" d="M0-12C${f1(l*.34)} ${f1(-l*.5)} ${f1(l*.26)} ${f1(-l*.95)} 0 ${f1(-l)}C${f1(-l*.26)} ${f1(-l*.95)} ${f1(-l*.34)} ${f1(-l*.5)} 0-12Z"/>`}).join('')+'<circle cx="170" cy="140" r="9"/>'+A.map((a,i)=>`<text x="${a[1]}" y="${a[2]}" text-anchor="${a[0]}">${PET[i]}</text>`).join('');$(id).setAttribute('aria-label',lab)}
 const f1=n=>n.toFixed(1);
 function harmony(now,t){const p=petals(sel),c=p.filter(Boolean).length,miss=p.map((x,i)=>x?-1:i).filter(i=>i>=0&&i<5);
-  $('dt').textContent=now?'Mi armonía de hoy':'Mi armonía ese día';flower('fday',p.map(x=>x?1:0),'Pétalos abiertos: '+(PET.filter((_,i)=>p[i]).join(', ')||'ninguno todavía'));
+  $('dt').textContent=now?'Mi armonía de hoy':'Mi armonía ese día';flower('flday',p.map(x=>x?1:0),'Pétalos abiertos: '+(PET.filter((_,i)=>p[i]).join(', ')||'ninguno todavía'));
   $('dm').textContent=c===6?'La flor entera. Disfruta de este momento.':!now||!miss.length?'Cada pétalo es una forma de cuidarte.':(c>2?'Qué bien te estás tratando. ':'')+'Si te apetece, ahora: '+PNUDGE[miss[new Date().getHours()%miss.length]]+'.';
   const W=[0,1,2,3,4,5,6].map(j=>petals(key(back(j)))),n=PET.map((_,i)=>W.filter(x=>x[i]).length);flower('fweek',n.map(x=>x/7),'Días de los últimos siete: '+PET.map((x,i)=>x+' '+n[i]).join(', '));
   const any=n.slice(0,5).some(x=>x),hi=n.slice(0,5).indexOf(Math.max(...n.slice(0,5))),lo=n.slice(0,5).indexOf(Math.min(...n.slice(0,5)));
@@ -301,7 +301,7 @@ function harmony(now,t){const p=petals(sel),c=p.filter(Boolean).length,miss=p.ma
   $('ens').innerHTML=ENS.map((x,i)=>`<button data-en="${i+1}" data-f="en${i}" aria-pressed="${t.en===i+1}">${x}</button>`).join('');$('needs').innerHTML=Object.keys(NEED).map(k=>`<button data-need="${k}" data-f="nd${k}" aria-pressed="${t.need===k}">${NEED[k][0]}</button>`).join('');
   $$('[data-en]').forEach(b=>b.onclick=()=>setDay('en',on(b)?'':+b.dataset.en,b));
   $$('[data-need]').forEach(b=>b.onclick=()=>{careN=0;const id='d'+sel,n={...(items[id]||{kind:'day'})};if(on(b))delete n.need;else n.need=b.dataset.need;delete n.care;save(id,n)});
-  $('care').hidden=!t.need;if(t.need){const l=NEED[t.need][1];$('careh').textContent=t.care?'Te lo has dado. Bien hecho':'Tu cuidado de hoy';$('caret').textContent=l?l[(new Date().getDate()+careN)%l.length]:moveTip(careN);$('cared').textContent=t.care?'Desmarcar':'Hecho';$('cared').className=t.care?'':'go';$('careo').hidden=!!t.care}}
+  $('tcare').hidden=!t.need;if(t.need){const l=NEED[t.need][1];$('careh').textContent=t.care?'Te lo has dado. Bien hecho':'Tu cuidado de hoy';$('caret').textContent=l?l[(new Date().getDate()+careN)%l.length]:moveTip(careN);$('cared').textContent=t.care?'Desmarcar':'Hecho';$('cared').className=t.care?'':'go';$('careo').hidden=!!t.care}}
 function fit(){const s=smoke(),ph=s.phase||'rec',l=FITP[ph],n=new Date().getDate();$('fitp').textContent=l[(n+fitN)%l.length];$('fits').textContent=moveTip(0);if($('ifit')!==document.activeElement)$('ifit').value=s.fitwhy||'';
   const g=s.wk||0,mv=[0,1,2,3,4,5,6].filter(j=>{const t=items['d'+key(back(j))]||{};return t.sport||t.fisio}).length;
   $('wkg').innerHTML=[2,3,4,5].map(x=>`<button data-wk="${x}" data-f="wk${x}" aria-pressed="${x===g}">${x}</button>`).join('');$$('[data-wk]').forEach(b=>b.onclick=()=>save('fumar',{...smoke(),wk:+b.dataset.wk},'Tu intención está puesta. Sin prisa.'));
