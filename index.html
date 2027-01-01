@@ -30,7 +30,7 @@ header{display:flex;justify-content:space-between;align-items:center;gap:12px;ma
 #past{text-align:center;font-weight:600;margin-bottom:12px}
 .flw{display:block;width:100%;max-width:360px;margin:auto}.flw path{fill:var(--soft);stroke:var(--line);stroke-width:1.5;stroke-linejoin:round}.flw .on{fill:var(--sun);stroke:var(--hot);stroke-width:2}.flw circle{fill:var(--hot)}.flw text{font:600 15px Figtree,system-ui,sans-serif;fill:var(--ink)}
 .faces{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.faces button{border-radius:24px;padding:12px 4px}.faces svg{display:block;width:46px;margin:0 auto 4px}
-.step{display:flex;align-items:center;justify-content:space-between;gap:4px}.step button{width:46px;padding:0;font-size:24px}.step .n{font-size:28px}
+.step{display:flex;align-items:center;justify-content:space-between;gap:4px}.step button{width:46px;padding:0;font-size:24px}.step .n{font:600 28px Outfit,Figtree,sans-serif;background:none;width:auto;flex:1;min-width:0}
 #xsteps{width:100%;border:0;background:none;font:600 32px Outfit,sans-serif;padding:0;min-height:46px;border-radius:8px}
 .bar{height:12px;border-radius:9px;background:var(--soft);overflow:hidden;margin:4px 0 8px}.bar i{display:block;height:100%;background:var(--hot);border-radius:9px;transition:width .8s}.sm{font-size:14px}
 </style>
@@ -42,7 +42,7 @@ header{display:flex;justify-content:space-between;align-items:center;gap:12px;ma
 <div class="card" id="tip"></div>
 <div class="card"><h3 id="dt"></h3><svg class="flw" id="flday" viewBox="0 0 340 270" role="img"></svg><p id="dm" style="text-align:center"></p></div>
 <div class="card"><h3 id="mh">¿Cómo ha ido el día?</h3><div class="faces" id="faces"></div></div>
-<div class="pair"><div class="card"><h3>Dormí</h3><div class="step"><button id="sm" aria-label="Media hora menos">−</button><span class="n" id="sl">–</span><button id="sp" aria-label="Media hora más">+</button></div><p class="sm" style="margin-top:8px">horas</p></div>
+<div class="pair"><div class="card"><h3>Dormí</h3><div class="step"><button id="sm" aria-label="Media hora menos">−</button><button id="sl" class="n" aria-label="Borrar las horas de sueño">–</button><button id="sp" aria-label="Media hora más">+</button></div><p class="sm" id="slh" style="margin-top:8px">horas</p></div>
 <div class="card"><h3><label for="xsteps">Pasos</label></h3><input id="xsteps" data-n="steps" type="number" inputmode="numeric" min="0" max="100000" placeholder="–"><div class="bar" id="sbar"><i></i></div><p class="sm" id="sgoal"></p></div></div>
 <div class="card"><h3>Hoy me nutro con</h3><div class="chips"><button data-k="verde">Verdura o fruta</button><button data-k="prote">Proteína</button><button data-k="integral">Legumbre o integral</button><button data-k="grasa">Grasas buenas</button><button data-k="agua">Agua</button><button data-k="comi">Comí con calma</button><button data-k="nutrida">Me sentí nutrida</button></div><p class="sm" style="margin-top:10px">Solo suma. Cada cosa es una hoja nueva en tu árbol.</p></div>
 <div class="card"><h3>Mimos de hoy</h3><div class="chips"><button data-k="calma">Rato para mí</button><button id="breath">Respirar 3 minutos</button></div></div>
@@ -356,7 +356,7 @@ $$('[data-p]').forEach(x=>x.onclick=()=>setDay('pain',on(x)?'':+x.dataset.p,x));
 $$('[data-k]').forEach(x=>x.onclick=()=>setDay(x.dataset.k,!on(x),x));
 $$('[data-n]').forEach(x=>x.onchange=()=>{if(!x.checkValidity())return say('Revisa ese número.');setDay(x.dataset.n,x.type==='number'?(x.value===''?'':+x.value):x.value.trim(),x)});
 const sleepBy=(d,b)=>{const c=(items['d'+sel]||{}).sleep;setDay('sleep',c==null?7:Math.min(24,Math.max(0,c+d)),c==null?b:null)};
-$('sm').onclick=e=>sleepBy(-.5,e.currentTarget);$('sp').onclick=e=>sleepBy(.5,e.currentTarget);
+$('sl').onclick=()=>{if((items['d'+sel]||{}).sleep!=null){setDay('sleep','');say('Sueño borrado',true)}};$('sm').onclick=e=>sleepBy(-.5,e.currentTarget);$('sp').onclick=e=>sleepBy(.5,e.currentTarget);
 function go(t){$$('[data-t]').forEach(x=>x.hidden=x.dataset.t!==t);$$('[data-go]').forEach(x=>x.dataset.go===({cambio:'libre',cuerpo:'libre',diario:'hoy'}[t]||t)?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current'));const plain=!['hoy','deporte','diario'].includes(t);$('strip').hidden=plain;$('past').hidden=plain||sel===key(new Date());scrollTo(0,0)}
 $$('[data-go]').forEach(x=>x.onclick=()=>{document.activeElement?.blur();go(x.dataset.go)});
 $('myths').innerHTML=MYTHS.map(x=>`<details class="myth"><summary>${x[0]}</summary><p>${x[1]}</p></details>`).join('');
@@ -416,7 +416,7 @@ function draw(){
   $$('[data-n]').forEach(x=>{if(x!==document.activeElement)x.value=t[x.dataset.n]??''});
   $$('[data-k]').forEach(x=>x.setAttribute('aria-pressed',!!t[x.dataset.k]));$$('[data-m]').forEach(x=>x.setAttribute('aria-pressed',t.mood===+x.dataset.m));
   $$('[data-p]').forEach(x=>x.setAttribute('aria-pressed',t.pain!=null&&near(t.pain)[0]===+x.dataset.p));
-  $('sl').textContent=t.sleep==null?'–':num(t.sleep);
+  $('sl').textContent=t.sleep==null?'–':num(t.sleep);$('slh').textContent=t.sleep==null?'horas':'horas (toca el número para borrar)';
   const g=s.goal;$('sbar').hidden=!g;$('sbar').firstChild.style.width=g?Math.min(100,(t.steps||0)/g*100)+'%':0;$('sgoal').textContent=g?(t.steps>=g?'¡Meta de hoy hecha!':'Meta por ahora: '+num(g)):'Pon tu meta en Ajustar';
   $('tune').hidden=!now;harmony(now,t);fit();
   $('tip').textContent='';$('tip').append(el('h3','Tu consejo de hoy'));advice().forEach(x=>$('tip').append(el('p',x)));
@@ -474,7 +474,9 @@ const toHours=t=>{let m=t.match(/^(\d+):(\d\d)(?::\d\d(?:[.,]\d+)?)?$/);if(m)ret
 const health=()=>{if(!/^#(pasos|sueno)=/.test(location.hash))return;const q={};location.hash.slice(1).split('&').forEach(x=>{const i=x.indexOf('=');let v=x.slice(i+1);try{v=decodeURIComponent(v)}catch{}q[x.slice(0,i)]=v.trim()});
   history.replaceState(null,'',location.pathname);const k='d'+key(new Date()),v={...(items[k]||{kind:'day'})},ok=[],no=[];
   if(q.pasos!=null){const n=toSteps(q.pasos);if(n>=0&&n<=100000){v.steps=n;ok.push(num(n)+' pasos')}else no.push('los pasos')}
-  if(q.sueno){const h=toHours(q.sueno);if(h>0&&h<=16){v.sleep=Math.round(h*10)/10;ok.push(num(v.sleep)+' h de sueño')}else if(h!==0)no.push('el sueño')}
+  const same=q.sueno&&q.pasos&&toSteps(q.pasos)>24&&/^[\d.,]+$/.test(q.sueno)&&[toSteps(q.sueno),Math.round(+q.sueno.replace(',','.'))].some(x=>Math.abs(x-toSteps(q.pasos))<=1);
+  if(same){if(v.sleep===Math.round(toHours(q.sueno)*10)/10||v.sleep<2)delete v.sleep;no.push('el sueño: el atajo está mandando los pasos otra vez')}
+  else if(q.sueno){const h=toHours(q.sueno);if(h>0&&h<=16){v.sleep=Math.round(h*10)/10;ok.push(num(v.sleep)+' h de sueño')}else if(h!==0)no.push('el sueño')}
   if(ok.length)save(k,v,null);say((ok.length?'Desde Salud: '+ok.join(' y ')+'.':'')+(no.length?' No he entendido '+no.join(' ni ')+'.':''))};
 draw();tick();go('hoy');health();addEventListener('hashchange',health);setInterval(tick,1000);
 }
