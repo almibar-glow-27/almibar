@@ -243,7 +243,7 @@ function body(force){const e=Date.now()-smoke().start,n=e<0?0:G.filter(g=>g[0]<=
   $('blist').innerHTML=G.map((g,i)=>org(i,i<n,i<n?g[1]+', conseguido':i===n?g[1]+', faltan '+left:g[1],i===n?bar:'')).join('');
   $('bwarn').hidden=!(smoke().slips||[]).some(x=>Date.now()-x<7*D)}
 const day$=s=>s.day??8.5,eur=(n,d=2)=>n.toLocaleString('es-ES',{style:'currency',currency:'EUR',minimumFractionDigits:d,maximumFractionDigits:d});
-const saved=s=>day$(s)*((s.past||0)+Math.max(0,Date.now()-s.start)/D);
+const saved=s=>day$(s)*((s.past||0)+(s.frac||0)+Math.max(0,Date.now()-s.start)/D);
 const PH={rec:['Recuperando','Ahora el entrenamiento es curarte. Lo que te mande tu fisio cuenta como deporte, y el resto del cuerpo puede seguir activo si te da el visto bueno.'],vuelta:['Volviendo','Poco a poco y sin prisa: mejor quedarte con ganas que pasarte. Sube un solo escalón cada vez, con tu fisio.'],fit:['Entrenando','A disfrutar de lo que tu cuerpo puede hacer. Combina fuerza, movimiento y días de descanso.']};
 const SPK=['Fisio','Movilidad','Fuerza','Pilates','Yoga','Paseo','Bici','Natación','Otro'],SPM=[10,20,30,45,60],SPF=['Me ha sentado bien','Regular','Me ha molestado'];
 const MOM=[
@@ -428,7 +428,7 @@ const crave=m=>{mode=m;cEnd=Date.now()+3*MIN;tool=0;tools();$('tools').hidden=m=
 $('crave').onclick=$('mcrave').onclick=()=>crave('crave');$('breath').onclick=()=>crave('calm');$('dcrave').onclose=()=>clearInterval(cT);
 $('won').onclick=()=>{$('dcrave').close();if(mode==='calm')return setDay('calma',true,$('breath'));const s=smoke();if(save('fumar',{...s,resisted:(s.resisted||0)+1,wins:[...(s.wins||[]),Date.now()].slice(-1000)},null)){burst($('crave').offsetParent?$('crave'):$('mcrave'));ask('Un voto más por ti')}};
 $('slip').onclick=()=>$('dslip').showModal();
-const slip=r=>{const s=smoke(),n=Date.now(),v={...s,slips:[...(s.slips||[]),n].slice(-500)};if(r){const e=Math.max(0,n-s.start);v.past=(s.past||0)+Math.floor(e/D);v.best=Math.max(s.best||0,G.filter(g=>g[0]<=e).length);v.start=n}$('dslip').close();if(save('fumar',v,r?'Volvemos a empezar, sin drama.':'Apuntado. Sigues contando.'))ask('Gracias por ser sincera')};
+const slip=r=>{const s=smoke(),n=Date.now(),v={...s,slips:[...(s.slips||[]),n].slice(-500)};if(r){const e=Math.max(0,n-s.start);v.past=(s.past||0)+Math.floor(e/D);v.frac=(s.frac||0)+e/D%1;v.best=Math.max(s.best||0,G.filter(g=>g[0]<=e).length);v.start=n}$('dslip').close();if(save('fumar',v,r?'Volvemos a empezar, sin drama.':'Apuntado. Sigues contando.'))ask('Gracias por ser sincera')};
 $('keep').onclick=()=>slip(false);$('reset').onclick=()=>slip(true);
 const toSteps=t=>/^[\d.,\s]+$/.test(t)&&/\d/.test(t)?+t.replace(/\D/g,''):NaN;
 const toHours=t=>{let m=t.match(/^(\d+):(\d\d)(?::\d\d(?:[.,]\d+)?)?$/);if(m)return+m[1]+m[2]/60;m=t.match(/^(\d+)\s*h\D*(\d+)?/i);if(m)return+m[1]+(m[2]||0)/60;
