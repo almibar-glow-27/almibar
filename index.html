@@ -28,7 +28,7 @@ header{display:flex;justify-content:space-between;align-items:center;gap:12px;ma
 #tip p+p{margin-top:10px}#tip p{font-size:17px;font-weight:600}
 #strip{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:12px}#strip button{padding:6px 0;border-radius:18px;font-size:14px;line-height:1.25}#strip small{display:block;font-size:13px}
 #past{text-align:center;font-weight:600;margin-bottom:12px}
-.drops{display:flex;gap:6px;margin:4px 0 8px}.drops svg{flex:1;max-width:34px;fill:var(--soft)}.drops .on{fill:var(--hot)}
+.flw{display:block;width:100%;max-width:360px;margin:auto}.flw path{fill:var(--soft);stroke:var(--line);stroke-width:1.5;stroke-linejoin:round}.flw .on{fill:var(--sun);stroke:var(--hot);stroke-width:2}.flw circle{fill:var(--hot)}.flw text{font:600 15px Figtree,system-ui,sans-serif;fill:var(--ink)}
 .faces{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.faces button{border-radius:24px;padding:12px 4px}.faces svg{display:block;width:46px;margin:0 auto 4px}
 .step{display:flex;align-items:center;justify-content:space-between;gap:4px}.step button{width:46px;padding:0;font-size:24px}.step .n{font-size:28px}
 #xsteps{width:100%;border:0;background:none;font:600 32px Outfit,sans-serif;padding:0;min-height:46px;border-radius:8px}
@@ -38,13 +38,15 @@ header{display:flex;justify-content:space-between;align-items:center;gap:12px;ma
 <main>
 <section data-t="hoy">
 <div class="card" id="mini"><div class="mt"><div><p>Sin vapear</p><p class="n" id="mtime"></p></div><button id="mgo">Ver más</button></div><div class="mom"><b id="momh"></b><p id="momt"></p></div><button class="go" id="mcrave" style="width:100%">Tengo ganas</button></div>
+<div class="card" id="tune"><h3>¿Cómo estoy ahora?</h3><p style="font-weight:600;margin-bottom:8px">Mi energía</p><div class="chips" id="ens"></div><p style="font-weight:600;margin:16px 0 8px">Lo que más necesito</p><div class="chips" id="needs"></div><div class="mom" id="care" style="margin-bottom:0"><b id="careh"></b><p id="caret"></p><div class="chips" style="margin-top:12px"><button class="go" id="cared"></button><button id="careo">Otra idea</button></div></div></div>
 <div class="card" id="tip"></div>
-<div class="card"><h3 id="dt"></h3><div class="drops" id="drops"></div><p class="sm" id="dm"></p></div>
+<div class="card"><h3 id="dt"></h3><svg class="flw" id="fday" viewBox="0 0 340 270" role="img"></svg><p id="dm" style="text-align:center"></p></div>
 <div class="card"><h3 id="mh">¿Cómo ha ido el día?</h3><div class="faces" id="faces"></div></div>
 <div class="pair"><div class="card"><h3>Dormí</h3><div class="step"><button id="sm" aria-label="Media hora menos">−</button><span class="n" id="sl">–</span><button id="sp" aria-label="Media hora más">+</button></div><p class="sm" style="margin-top:8px">horas</p></div>
 <div class="card"><h3><label for="xsteps">Pasos</label></h3><input id="xsteps" data-n="steps" type="number" inputmode="numeric" min="0" max="100000" placeholder="–"><div class="bar" id="sbar"><i></i></div><p class="sm" id="sgoal"></p></div></div>
 <div class="card"><h3>Hoy me nutro con</h3><div class="chips"><button data-k="verde">Verdura o fruta</button><button data-k="prote">Proteína</button><button data-k="integral">Legumbre o integral</button><button data-k="grasa">Grasas buenas</button><button data-k="agua">Agua</button><button data-k="comi">Comí con calma</button><button data-k="nutrida">Me sentí nutrida</button></div><p class="sm" style="margin-top:10px">Solo suma. Cada cosa es una hoja nueva en tu árbol.</p></div>
 <div class="card"><h3>Mimos de hoy</h3><div class="chips"><button data-k="calma">Rato para mí</button><button id="breath">Respirar 3 minutos</button></div></div>
+<div class="card"><h3><label for="xproud">Hoy estoy contenta de</label></h3><textarea id="xproud" data-n="proud" rows="2" maxlength="300" placeholder="Algo que he hecho por mí, por pequeño que sea"></textarea></div>
 <div class="card"><h3>Mi diario</h3><p style="margin-bottom:12px">Gratitud, ilusiones y cómo ha ido el día.</p><button id="todiary">Escribir</button></div>
 <div class="card"><h3>Mis otros hábitos</h3><div id="list"></div><button id="add">Añadir hábito</button></div>
 </section>
@@ -59,6 +61,7 @@ textarea,.f input,.f select{width:100%;border:2px solid var(--soft);border-radiu
 <style>
 .mt{display:flex;justify-content:space-between;align-items:center;gap:10px}#mtime{font-size:25px}#mgo{white-space:nowrap;flex:none}.mom{background:var(--soft);border-radius:20px;padding:14px 16px;margin:14px 0}.mom p{margin-top:3px}
 #money{display:block;width:130px;flex:none}.mny{display:flex;gap:16px;align-items:center}.mny .n{font-size:36px;color:var(--hot)}
+.dots{display:flex;gap:8px;margin:12px 0 16px}.dots i{width:30px;height:30px;border-radius:50%;background:var(--soft);border:2px solid var(--line)}.dots .on{background:var(--hot);border-color:var(--hot)}
 .ses{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}.ses button{width:46px;padding:0}
 </style>
 <section data-t="libre" hidden>
@@ -76,10 +79,14 @@ textarea,.f input,.f select{width:100%;border:2px solid var(--soft);border-radiu
 <div class="card"><h3>Metas sin vapear</h3><div class="med" id="goals"></div></div>
 </section>
 <section data-t="deporte" hidden>
+<div class="card"><h3>Me muevo porque me quiero</h3><p class="n" id="fitp" style="font-size:25px;line-height:1.25;margin:4px 0 14px"></p><button id="fito">Otra frase</button></div>
 <div class="card"><h3>Mi momento</h3><div class="chips" id="phase"></div><p id="phaset" style="margin-top:12px"></p></div>
+<div class="card"><h3>Para hoy</h3><p id="fits"></p></div>
 <div class="card"><h3 id="spt"></h3><div id="sess"></div><button class="go" id="addsp" style="width:100%;margin-top:12px">Apuntar movimiento</button></div>
 <div class="card"><h3>Mi tendón</h3><div class="chips"><button data-k="fisio">Ejercicios del fisio hechos</button></div><p style="margin:14px 0 8px;font-weight:600">¿Molesta?</p><div class="chips" id="pain"></div><p class="sm" style="margin-top:10px">Si va a más, baja el ritmo y coméntalo con tu fisio.</p></div>
-<div class="card"><h3>Mi semana en movimiento</h3><p id="spw" style="margin-bottom:10px"></p><div class="col" id="cm"></div></div>
+<div class="card"><h3>Mi semana en movimiento</h3><p id="wkt"></p><div class="dots" id="wkd"></div><p class="sm" style="margin-bottom:8px">Días que quiero moverme a la semana</p><div class="chips" id="wkg" style="margin-bottom:18px"></div><p id="spw" style="margin-bottom:10px"></p><div class="col" id="cm"></div></div>
+<div class="card"><h3>Lo que voy sumando</h3><div class="med" id="fitm"></div></div>
+<div class="card"><h3><label for="ifit">Quiero estar fit para</label></h3><textarea id="ifit" rows="2" maxlength="300" placeholder="Subir montañas, tener energía, sentirme fuerte"></textarea></div>
 <div class="card"><h3>Mis pasos</h3><div class="col" id="cp"></div></div>
 </section>
 <section data-t="diario" hidden>
@@ -87,7 +94,7 @@ textarea,.f input,.f select{width:100%;border:2px solid var(--soft);border-radiu
 <div class="card"><h3><label for="xthanks">Hoy agradezco</label></h3><textarea id="xthanks" data-n="thanks" rows="2" maxlength="500" placeholder="Algo pequeño también vale"></textarea></div>
 <div class="card"><h3><label for="xhope">Me hace ilusión</label></h3><textarea id="xhope" data-n="hope" rows="2" maxlength="500" placeholder="Un plan, una persona, una idea"></textarea></div>
 <div class="card"><h3><label for="xnote">Cuéntame el día</label></h3><textarea id="xnote" data-n="note" rows="5" maxlength="1500" placeholder="Lo bueno, lo raro, lo que quieras soltar"></textarea></div>
-<div class="card" id="nicew"><h3>Para releer en un día flojo</h3><div id="nice"></div></div>
+<div class="card" id="nicew"><h3>Cosas bonitas mías</h3><div id="nice"></div></div>
 <button class="go" id="copy" style="width:100%">Copiar mi semana para Claude</button>
 </section>
 <style>
@@ -137,6 +144,7 @@ textarea,.f input,.f select{width:100%;border:2px solid var(--soft);border-radiu
 <div class="card"><h3>Mi árbol</h3><p id="tsay"></p><svg id="tree" viewBox="0 0 320 340" role="img"></svg>
 <div id="tw"><label for="when" id="whl" style="font-weight:600"></label><input id="when" type="range" min="0" step="1"></div>
 <div id="grow" style="margin-top:8px"></div><p class="sm" style="margin-top:10px">Nunca se marchita. Un día difícil solo significa que hoy descansa.</p></div>
+<div class="card"><h3>Mi armonía esta semana</h3><svg class="flw" id="fweek" viewBox="0 0 340 270" role="img"></svg><p id="harm" style="text-align:center"></p></div>
 <div class="card"><h3>Mi descanso</h3><div class="col" id="cs"></div></div>
 </section></main></div>
 <style>
@@ -208,13 +216,13 @@ function change(){const s=smoke(),l=affs(),n=Math.floor((Date.now()-new Date().g
 function tools(){$('tools').innerHTML=TOOLS.map((x,i)=>`<button type="button" data-tool="${i}" aria-pressed="${i===tool}">${x[0]}</button>`).join('');$$('[data-tool]').forEach(b=>b.onclick=()=>{tool=+b.dataset.tool;tools();document.querySelector(`[data-tool="${tool}"]`).focus()});
   const[t,p]=TOOLS[tool][1]();$('tool').textContent='';$('tool').append(el('b',t),el('p',p))}
 let theme='Todo';
-const NUT=['verde','prote','integral','grasa','agua','comi','nutrida'],KEYS=['mood','sleep','steps','fisio','pain',...NUT,'calma','thanks','hope','note','sport'];
+const NUT=['verde','prote','integral','grasa','agua','comi','nutrida'],KEYS=['mood','sleep','steps','fisio','pain',...NUT,'calma','thanks','hope','note','sport','proud','en','need','care'];
 const TREE=(()=>{let q=7;const R=()=>(q=q*16807%2147483647)/2147483647,br=[],sl=[];
   for(let i=0;i<11;i++){const t=.3+i*.064,d=i%2?1:-1,len=(.95-.55*t)*(.88+R()*.24),an=(1.45-.95*t+R()*.12);br.push({t,d,len,an});for(let j=0;j<8;j++)sl.push({b:i,u:.3+j*.1,s:j%2?1:-1,o:R(),r:R()*40-20})}
   for(let j=0;j<10;j++)sl.push({b:-1,u:.74+j*.027,s:j%2?1:-1,o:R(),r:R()*40-20});
   return{br,leaf:[...sl].sort((a,b)=>a.o-b.o),flo:[...sl].sort((a,b)=>(a.o*7%1)-(b.o*7%1))}})();
 const PAIN=[[0,'Nada'],[2,'Un poco'],[5,'Bastante'],[8,'Mucho']],near=v=>PAIN.reduce((a,b)=>Math.abs(b[0]-v)<Math.abs(a[0]-v)?b:a);
-const YAY={sport:'Moverte también es quererte.',verde:'Color para dentro. Una hoja más.',prote:'Fuerza para tu recuperación. Una hoja más.',integral:'Energía de la que dura. Una hoja más.',grasa:'Nutrición de la buena. Una hoja más.',agua:'Riego hecho. Una hoja más.',fisio:'Tu tendón te lo agradece.',comi:'Comer en paz también es cuidarte.',nutrida:'Qué bien. Te lo mereces.',calma:'Ese rato era para ti.',sleep:'Descanso apuntado.',steps:'Pasos apuntados.',thanks:'Guardado para releerlo.',hope:'Qué bonito tener algo así.',note:'Gracias por contarlo.',pain:'Apuntado.'};
+const YAY={en:'Gracias por escucharte.',care:'Eso también es entrenar: cuidarte.',proud:'Que no se te olvide.',sport:'Moverte también es quererte.',verde:'Color para dentro. Una hoja más.',prote:'Fuerza para tu recuperación. Una hoja más.',integral:'Energía de la que dura. Una hoja más.',grasa:'Nutrición de la buena. Una hoja más.',agua:'Riego hecho. Una hoja más.',fisio:'Tu tendón te lo agradece.',comi:'Comer en paz también es cuidarte.',nutrida:'Qué bien. Te lo mereces.',calma:'Ese rato era para ti.',sleep:'Descanso apuntado.',steps:'Pasos apuntados.',thanks:'Guardado para releerlo.',hope:'Qué bonito tener algo así.',note:'Gracias por contarlo.',pain:'Apuntado.'};
 const MOOD=['','Gracias por apuntarlo. Mañana es otro día.','Un día normal también suma.','¡Me alegro! Disfrútalo.'];
 let lastH=-1,items={},editing=null,old=null,tT,cT,cEnd=0,mode='crave',sel='',lastDay='',lastG='',seen=null;
 try{items=JSON.parse(localStorage.getItem('almibar')||'{}')}catch{}
@@ -267,11 +275,43 @@ function money(){const s=smoke(),v=saved(s),c=s.cost||[25,50,100,250,500,1000,25
   $('setn').textContent=s.cost?'Cambiar mi meta de ahorro':'Elegir para qué ahorro';
   let h='';for(let i=0;i<n;i++){const row=Math.floor(i/5),x=40+(i%5)*30+(row%2?8:-4)+(i*7%5),y=202-row*19-(i*11%4);h+=`<g transform="translate(${x} ${y})"><ellipse rx="17" ry="9" cy="4" fill="var(--hot)" opacity=".55"/><ellipse rx="17" ry="9" fill="var(--sun)" stroke="var(--hot)" stroke-width="2"/></g>`}
   $('money').innerHTML=h+'<g fill="none" stroke="var(--hot)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M50 56C26 66 14 84 14 108V184Q14 222 52 222H148Q186 222 186 184V108C186 84 174 66 150 56"/><rect x="38" y="12" width="124" height="44" rx="14"/><path d="M82 34H118"/></g>'}
+const ENS=['Baja','Normal','Alta'];
+const NEED={desc:['Descansar',['Veinte minutos tumbada, sin móvil y sin culpa.','Acuéstate media hora antes esta noche.','Di que no a algo que hoy te pesa.']],
+mov:['Moverme',null],nut:['Nutrirme',['Añade algo de color a tu próxima comida.','Siéntate a comer sin pantalla, aunque sean diez minutos.','Bebe un vaso de agua y pregúntate qué te apetece de verdad.']],
+cal:['Calma',['Respira tres minutos con el círculo.','Date una ducha larga y ponte ropa cómoda.','Pon una canción entera y no hagas nada más.']],
+comp:['Compañía',['Manda un audio a alguien que te haga bien.','Propón un café para esta semana.','Da un abrazo largo, o pídelo.']],
+ilu:['Ilusión',['Apunta un plan pequeño para estos días.','Dedica quince minutos a algo que te guste y no sirva para nada.','Haz una lista de tres cosas que quieres vivir este año.']]};
+const MOVE={rec:['Haz los ejercicios de tu fisio con tu canción favorita.','Diez minutos de movilidad sentada: cuello, hombros y espalda.','Fuerza de brazos sentada, suave, si tu fisio te da el visto bueno.','Estira con calma y nota qué partes te lo agradecen.'],vuelta:['Un paseo corto y llano. Para antes de cansarte.','Fuerza suave de todo el cuerpo, con poco peso y buena técnica.','Veinte minutos de pilates o yoga suave.','Bici o agua, si tu fisio lo ve bien: poco impacto y buena energía.'],fit:['Sesión de fuerza: elige cuatro ejercicios y hazlos bien.','Sal a moverte a un ritmo en el que puedas hablar.','Prueba algo nuevo que te haga ilusión.','Día de movilidad: también te hace más fuerte.']};
+const FITP={rec:['Cuidar mi tendón hoy es entrenar para mi yo de mañana.','Ser fuerte también es saber parar.','Mi cuerpo no va tarde. Va a su ritmo.','Cada ejercicio del fisio es una promesa cumplida.','Trabajo con mi cuerpo, no contra él.'],vuelta:['Vuelvo despacio porque quiero quedarme.','Un poco y a menudo me lleva lejos.','Escucho a mi cuerpo y me fío de lo que dice.','Me gusta la persona que aparece cuando me cuido.'],fit:['Me muevo para sentirme viva.','Mi fuerza se nota en cómo vivo el día.','Entreno porque disfruto de lo que puedo hacer.','Soy constante y amable a la vez.']};
+let careN=0,fitN=0;
+const isSore=()=>{const a=items['d'+key(new Date())]?.pain,b=items['d'+key(back(1))]?.pain;return(a??b??0)>=5};
+function moveTip(n){const t=items['d'+key(new Date())]||{},ph=smoke().phase||'rec';if(isSore())return'Hoy tu tendón pide descanso. Parar a tiempo también te pone en forma.';if(t.en===1||t.sleep<6)return'Hoy, suave: cinco minutos de estiramientos y ya has cumplido contigo.';const l=MOVE[ph];return l[(new Date().getDate()+n)%l.length]}
+const PET=['Descanso','Movimiento','Nutrición','Calma','Ilusión','Libertad'];
+const PNUDGE=['dormir un poco más','moverte un ratito','comer con calma','un rato de calma para ti','algo que te haga ilusión','volver a tu plan con cariño'];
+function petals(k){const t=items['d'+k]||{},s=smoke(),a=new Date(k+'T00:00').getTime(),b=a+D;return[t.sleep>=7||t.need==='desc'&&t.care,t.sport||t.fisio||s.goal&&t.steps>=s.goal,NUT.some(x=>t[x]),t.calma||t.care&&t.need==='cal',t.thanks||t.hope||t.proud||t.care&&['ilu','comp'].includes(t.need),b>START&&Date.now()>=a&&!(s.slips||[]).some(x=>x>=a&&x<b)].map(Boolean)}
+function flower(id,v,lab){const A=[['middle',170,18],['start',252,82],['start',252,206],['middle',170,266],['end',88,206],['end',88,82]];
+  $(id).innerHTML=v.map((x,i)=>{const l=30+66*x;return`<path class="${x>0?'on':''}" transform="translate(170 140) rotate(${i*60})" d="M0-12C${f1(l*.34)} ${f1(-l*.5)} ${f1(l*.26)} ${f1(-l*.95)} 0 ${f1(-l)}C${f1(-l*.26)} ${f1(-l*.95)} ${f1(-l*.34)} ${f1(-l*.5)} 0-12Z"/>`}).join('')+'<circle cx="170" cy="140" r="9"/>'+A.map((a,i)=>`<text x="${a[1]}" y="${a[2]}" text-anchor="${a[0]}">${PET[i]}</text>`).join('');$(id).setAttribute('aria-label',lab)}
+const f1=n=>n.toFixed(1);
+function harmony(now,t){const p=petals(sel),c=p.filter(Boolean).length,miss=p.map((x,i)=>x?-1:i).filter(i=>i>=0&&i<5);
+  $('dt').textContent=now?'Mi armonía de hoy':'Mi armonía ese día';flower('fday',p.map(x=>x?1:0),'Pétalos abiertos: '+(PET.filter((_,i)=>p[i]).join(', ')||'ninguno todavía'));
+  $('dm').textContent=c===6?'La flor entera. Disfruta de este momento.':!now||!miss.length?'Cada pétalo es una forma de cuidarte.':(c>2?'Qué bien te estás tratando. ':'')+'Si te apetece, ahora: '+PNUDGE[miss[new Date().getHours()%miss.length]]+'.';
+  const W=[0,1,2,3,4,5,6].map(j=>petals(key(back(j)))),n=PET.map((_,i)=>W.filter(x=>x[i]).length);flower('fweek',n.map(x=>x/7),'Días de los últimos siete: '+PET.map((x,i)=>x+' '+n[i]).join(', '));
+  const any=n.slice(0,5).some(x=>x),hi=n.slice(0,5).indexOf(Math.max(...n.slice(0,5))),lo=n.slice(0,5).indexOf(Math.min(...n.slice(0,5)));
+  $('harm').textContent=!any?'Tu flor se irá abriendo con lo que apuntes cada día.':n[lo]===n[hi]?'Todo en equilibrio. Sigue así, sin forzar.':'Lo que mejor cuidas: '+PET[hi].toLowerCase()+'. Te vendría bien mimar: '+PET[lo].toLowerCase()+'.';
+  $('ens').innerHTML=ENS.map((x,i)=>`<button data-en="${i+1}" data-f="en${i}" aria-pressed="${t.en===i+1}">${x}</button>`).join('');$('needs').innerHTML=Object.keys(NEED).map(k=>`<button data-need="${k}" data-f="nd${k}" aria-pressed="${t.need===k}">${NEED[k][0]}</button>`).join('');
+  $$('[data-en]').forEach(b=>b.onclick=()=>setDay('en',on(b)?'':+b.dataset.en,b));
+  $$('[data-need]').forEach(b=>b.onclick=()=>{careN=0;const id='d'+sel,n={...(items[id]||{kind:'day'})};if(on(b))delete n.need;else n.need=b.dataset.need;delete n.care;save(id,n)});
+  $('care').hidden=!t.need;if(t.need){const l=NEED[t.need][1];$('careh').textContent=t.care?'Te lo has dado. Bien hecho':'Tu cuidado de hoy';$('caret').textContent=l?l[(new Date().getDate()+careN)%l.length]:moveTip(careN);$('cared').textContent=t.care?'Desmarcar':'Hecho';$('cared').className=t.care?'':'go';$('careo').hidden=!!t.care}}
+function fit(){const s=smoke(),ph=s.phase||'rec',l=FITP[ph],n=new Date().getDate();$('fitp').textContent=l[(n+fitN)%l.length];$('fits').textContent=moveTip(0);if($('ifit')!==document.activeElement)$('ifit').value=s.fitwhy||'';
+  const g=s.wk||0,mv=[0,1,2,3,4,5,6].filter(j=>{const t=items['d'+key(back(j))]||{};return t.sport||t.fisio}).length;
+  $('wkg').innerHTML=[2,3,4,5].map(x=>`<button data-wk="${x}" data-f="wk${x}" aria-pressed="${x===g}">${x}</button>`).join('');$$('[data-wk]').forEach(b=>b.onclick=()=>save('fumar',{...smoke(),wk:+b.dataset.wk},'Tu intención está puesta. Sin prisa.'));
+  $('wkd').hidden=!g;$('wkd').innerHTML=Array.from({length:g},(_,i)=>`<i class="${i<mv?'on':''}"></i>`).join('');$('wkt').textContent=!g?'Elige una intención que te ilusione, no que te agobie. El fisio también cuenta.':mv>=g?'¡Intención cumplida! El descanso de ahora también te hace fuerte.':'Llevas '+mv+' de '+g+' en los últimos siete días.';
+  const c=Object.values(items).filter(x=>x.kind==='day'&&(x.sport||x.fisio)).length;$('fitm').innerHTML=[1,5,10,25,50,100].map(x=>`<div class="${c>=x?'ok':''}"><span class="n">${x}</span>${x===1?'día':'días'}</div>`).join('')}
 function sport(){const s=smoke(),ph=s.phase||'rec',t=items['d'+sel]||{},now=sel===key(new Date());
   $('phase').innerHTML=Object.keys(PH).map(k=>`<button data-ph="${k}" data-f="ph${k}" aria-pressed="${k===ph}">${PH[k][0]}</button>`).join('');$$('[data-ph]').forEach(b=>b.onclick=()=>save('fumar',{...smoke(),phase:b.dataset.ph}));$('phaset').textContent=PH[ph][1];
   $('spt').textContent=now?'Hoy me he movido':'Ese día me moví';const L=$('sess');L.textContent='';const a=t.sport||[];if(!a.length)L.append(el('p','Todo cuenta: diez minutos de movilidad también son deporte.'));
   a.forEach((x,i)=>{const r=el('div',null,'ses'),d=el('div'),b=el('button','×');b.setAttribute('aria-label','Quitar '+x.k);d.append(el('b',x.k+', '+x.m+' min'),el('p',SPF[x.f]||'','sm'));b.onclick=()=>{const l=a.filter((_,j)=>j!==i);setDay('sport',l.length?l:'');say('Quitado',true)};r.append(d,b);L.append(r)});
-  const w=[0,1,2,3,4,5,6].map(j=>(items['d'+key(back(j))]||{}).sport||[]),dd=w.filter(x=>x.length).length,mm=w.flat().reduce((n,x)=>n+x.m,0);$('spw').textContent=dd?dd+(dd===1?' día':' días')+' y '+mm+' minutos en los últimos siete días.':'Aquí verás tus últimos siete días.'}
+  const w=[0,1,2,3,4,5,6].map(j=>(items['d'+key(back(j))]||{}).sport||[]),dd=w.filter(x=>x.length).length,mm=w.flat().reduce((n,x)=>n+x.m,0);$('spw').textContent=dd?mm+' minutos de movimiento apuntados en los últimos siete días.':'Aquí verás los minutos que apuntes.'}
 const pickSp=()=>{[['spk',SPK,'k',x=>x],['spm',SPM,'m',x=>x+' min'],['spf',SPF,'f',x=>x]].forEach(([i,l,k,f])=>{$(i).innerHTML=l.map((x,j)=>{const v=k==='f'?j:x;return`<button type="button" data-v="${v}" aria-pressed="${spS[k]===v}">${f(x)}</button>`}).join('');$(i).querySelectorAll('button').forEach(b=>b.onclick=()=>{const v=k==='k'?b.dataset.v:+b.dataset.v;spS[k]=v;pickSp();$(i).querySelector(`[data-v="${v}"]`).focus()})})};
 const el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
 const say=(t,u)=>{$('tt').textContent=t;$('undo').hidden=!u;$('toast').hidden=false;clearTimeout(tT);tT=setTimeout(()=>$('toast').hidden=true,5000)};
@@ -303,7 +343,7 @@ function advice(){
   return T.slice(0,2)}
 const pw=v=>near(v)[1].toLowerCase();
 function week(){return 'Mi semana en Almíbar. Ajústame los consejos:\n'+[6,5,4,3,2,1,0].map(n=>{const d=back(n),v=items['d'+key(d)];if(!v)return'';
-  const a=[v.mood&&'día '+['','flojo','normal','bueno'][v.mood],v.sleep!=null&&'dormí '+num(v.sleep)+' h',v.steps!=null&&num(v.steps)+' pasos',v.pain!=null&&'molestia del tendón: '+pw(v.pain),v.fisio&&'ejercicios del fisio',v.sport&&'movimiento: '+v.sport.map(x=>x.k+' '+x.m+' min ('+SPF[x.f].toLowerCase()+')').join(', '),v.comi&&'comí con calma',v.nutrida&&'me sentí nutrida',['verde','prote','integral','grasa','agua'].some(k=>v[k])&&'me nutrí con '+[['verde','verdura o fruta'],['prote','proteína'],['integral','legumbre o integral'],['grasa','grasas buenas'],['agua','agua']].filter(x=>v[x[0]]).map(x=>x[1]).join(', '),v.calma&&'rato para mí',v.thanks&&'agradezco: '+v.thanks,v.hope&&'ilusión: '+v.hope,v.note&&'nota: '+v.note].filter(Boolean);
+  const a=[v.mood&&'día '+['','flojo','normal','bueno'][v.mood],v.sleep!=null&&'dormí '+num(v.sleep)+' h',v.steps!=null&&num(v.steps)+' pasos',v.pain!=null&&'molestia del tendón: '+pw(v.pain),v.fisio&&'ejercicios del fisio',v.sport&&'movimiento: '+v.sport.map(x=>x.k+' '+x.m+' min ('+SPF[x.f].toLowerCase()+')').join(', '),v.comi&&'comí con calma',v.nutrida&&'me sentí nutrida',['verde','prote','integral','grasa','agua'].some(k=>v[k])&&'me nutrí con '+[['verde','verdura o fruta'],['prote','proteína'],['integral','legumbre o integral'],['grasa','grasas buenas'],['agua','agua']].filter(x=>v[x[0]]).map(x=>x[1]).join(', '),v.calma&&'rato para mí',v.thanks&&'agradezco: '+v.thanks,v.hope&&'ilusión: '+v.hope,v.proud&&'contenta de: '+v.proud,v.en&&'energía '+ENS[v.en-1].toLowerCase(),v.need&&'necesitaba: '+NEED[v.need][0].toLowerCase()+(v.care?' (y me lo di)':''),v.note&&'nota: '+v.note].filter(Boolean);
   return a.length?d.toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'})+': '+a.join('; '):''}).filter(Boolean).join('\n')+(()=>{const t=smoke().trig||{},k=Object.keys(t).sort((a,b)=>t[b]-t[a])[0];return k?'\nLo que más ganas me da: '+TRG.find(x=>x[0]===k)[1]:''})()+'\nDeslices estos 7 días: '+(smoke().slips||[]).filter(x=>x>Date.now()-7*D).length}
 const copy=async(t,m)=>{try{await navigator.clipboard.writeText(t);say(m)}catch{say('No se ha podido copiar.')}};
 $('copy').onclick=()=>copy(week(),'Copiado. Pégalo en tu chat con Claude.');
@@ -323,14 +363,14 @@ $('myths').innerHTML=MYTHS.map(x=>`<details class="myth"><summary>${x[0]}</summa
 $('plans').innerHTML=TRG.map(x=>`<label class="pl" for="pl-${x[0]}">${x[1]}<textarea id="pl-${x[0]}" rows="2" maxlength="160" placeholder="${PHINT[x[0]]}"></textarea></label>`).join('');
 TRG.forEach(x=>$('pl-'+x[0]).onchange=e=>{const s=smoke(),p={...(s.plans||{})},v=e.target.value.trim();if(v)p[x[0]]=v;else delete p[x[0]];save('fumar',{...s,plans:p},'Plan guardado')});
 for(const[i,k]of[['iwhy','why'],['iphr','phrase']])$(i).onchange=e=>{const v={...smoke()},t=e.target.value.trim();if(t)v[k]=t;else delete v[k];save('fumar',v,'Guardado')};
-$('other').onclick=()=>{affN++;change()};$('tochange').onclick=()=>go('cambio');$('bck').onclick=$('bck2').onclick=()=>go('libre');$('bck3').onclick=()=>go('hoy');$('mgo').onclick=()=>go('libre');$('todiary').onclick=()=>go('diario');$('momo').onclick=()=>{momN++;showMom()};$('addsp').onclick=()=>{spS={};pickSp();$('dsp').showModal()};
+$('other').onclick=()=>{affN++;change()};$('tochange').onclick=()=>go('cambio');$('bck').onclick=$('bck2').onclick=()=>go('libre');$('bck3').onclick=()=>go('hoy');$('mgo').onclick=()=>go('libre');$('todiary').onclick=()=>go('diario');$('momo').onclick=()=>{momN++;showMom()};$('careo').onclick=()=>{careN++;draw()};$('cared').onclick=e=>{const t=items['d'+sel]||{};setDay('care',!t.care,e.currentTarget)};$('fito').onclick=()=>{fitN++;fit()};$('ifit').onchange=e=>{const v={...smoke()},t=e.target.value.trim();if(t)v.fitwhy=t;else delete v.fitwhy;save('fumar',v,'Guardado')};$('addsp').onclick=()=>{spS={};pickSp();$('dsp').showModal()};
 $('spsave').onclick=()=>{if(!spS.k||!spS.m||spS.f==null)return say('Elige qué, cuánto y cómo ha sentado.');const a=(items['d'+sel]||{}).sport||[];$('dsp').close();setDay('sport',[...a,{...spS}],$('addsp'));if(spS.f===2)say('Apuntado. Descansa y, si sigue, coméntalo con tu fisio.',true)};$('tobody').onclick=()=>go('cuerpo');
 $('tch').innerHTML=TRG.map(x=>`<button data-tr="${x[0]}">${x[1]}</button>`).join('');
 $$('[data-tr]').forEach(b=>b.onclick=()=>{const s=smoke(),k=b.dataset.tr,o=old;$('dtrig').close();if(save('fumar',{...s,trig:{...(s.trig||{}),[k]:(s.trig?.[k]||0)+1}},s.plans?.[k]?'Apuntado. Tu plan: '+s.plans[k]:'Apuntado. En Mi cambio puedes dejar un plan para ese momento.')&&o?.id==='fumar')old=o});
 const ask=t=>{$('th').textContent=t;$('dtrig').showModal()};
 let back0=0;
 function stats(k){const s=smoke(),end=new Date(k+'T23:59:59').getTime(),c={nut:0,flo:0,root:0},now=k===key(new Date());
-  for(const i in items){const v=items[i];if(v.kind!=='day'||i.slice(1)>k)continue;c.nut+=NUT.filter(x=>v[x]).length;c.flo+=['calma','thanks','hope'].filter(x=>v[x]).length+(v.mood===3?1:0);c.root+=(v.sleep>=7?1:0)+(v.fisio?1:0)+(v.sport?1:0)}
+  for(const i in items){const v=items[i];if(v.kind!=='day'||i.slice(1)>k)continue;c.nut+=NUT.filter(x=>v[x]).length;c.flo+=['calma','thanks','hope','proud','care'].filter(x=>v[x]).length+(v.mood===3?1:0);c.root+=(v.sleep>=7?1:0)+(v.fisio?1:0)+(v.sport?1:0)}
   const e=Math.max(0,Math.min(end,Date.now())-s.start),w=s.wins||[];c.days=(s.past||0)+Math.floor(e/D);c.win=now?s.resisted||0:Math.max(0,(s.resisted||0)-w.length)+w.filter(x=>x<=end).length;c.air=c.days+c.win;c.fr=Math.max(s.best||0,G.filter(g=>g[0]<=e).length);return c}
 function tree(){const days=Math.max(0,Math.round((back(0)-new Date('2027-01-01T12:00'))/D)),W=$('when');
   W.max=days;back0=Math.min(back0,days);if(document.activeElement!==W)W.value=days-back0;$('tw').hidden=days<1;
@@ -350,7 +390,7 @@ function tree(){const days=Math.max(0,Math.round((back(0)-new Date('2027-01-01T1
   const T=$('tree');T.innerHTML=h;const tx=`Árbol con ${nl} hojas, ${nf} flores y ${c.fr} frutos`;T.setAttribute('aria-label',tx);
   $('tsay').textContent=g<.3?'Acaba de brotar. Cada cuidado lo hace crecer.':g<.5?'Ya coge fuerza. Se nota que te cuidas.':g<.8?'Mira cuánto ha crecido contigo.':'Un árbol grande, hecho de días pequeños.';
   $('whl').textContent=back0?'Así estaba el '+back(back0).toLocaleDateString('es-ES',{day:'numeric',month:'long'}):'Desliza para ver cómo ha crecido';
-  $('grow').innerHTML=[[c.air,'Tronco','Días completos sin vapear y ganas superadas'],[c.nut,'Hojas','Lo que te nutre y comer con calma'],[c.flo,'Flores','Calma, gratitud, ilusiones y días buenos'],[c.root,'Raíces','Noches de 7 horas o más, fisio y movimiento'],[c.fr,'Frutos','Metas alcanzadas sin vapear']].map(x=>`<div class="gr"><span class="n">${x[0]}</span><p><b>${x[1]}</b><br>${x[2]}</p></div>`).join('')}
+  $('grow').innerHTML=[[c.air,'Tronco','Días completos sin vapear y ganas superadas'],[c.nut,'Hojas','Lo que te nutre y comer con calma'],[c.flo,'Flores','Calma, gratitud, ilusiones, orgullo y escucharte'],[c.root,'Raíces','Noches de 7 horas o más, fisio y movimiento'],[c.fr,'Frutos','Metas alcanzadas sin vapear']].map(x=>`<div class="gr"><span class="n">${x[0]}</span><p><b>${x[1]}</b><br>${x[2]}</p></div>`).join('')}
 $('when').oninput=e=>{back0=e.target.max-e.target.value;tree()};
 function ideas(){
   const t=items['d'+key(new Date())]||{},y=items['d'+key(back(1))]||{},fav=(items.guardados||{}).ids||{},h=new Date().getHours(),n=Math.floor(Date.now()/D);
@@ -378,11 +418,9 @@ function draw(){
   $$('[data-p]').forEach(x=>x.setAttribute('aria-pressed',t.pain!=null&&near(t.pain)[0]===+x.dataset.p));
   $('sl').textContent=t.sleep==null?'–':num(t.sleep);
   const g=s.goal;$('sbar').hidden=!g;$('sbar').firstChild.style.width=g?Math.min(100,(t.steps||0)/g*100)+'%':0;$('sgoal').textContent=g?(t.steps>=g?'¡Meta de hoy hecha!':'Meta por ahora: '+num(g)):'Pon tu meta en Ajustar';
-  const c=KEYS.filter(k=>t[k]!=null).length,M=6;$('dt').textContent=now?'Tus gotitas de hoy':'Gotitas de ese día';
-  $('drops').innerHTML=Array.from({length:M},(_,i)=>`<svg viewBox="0 0 24 30" class="${i<c?'on':''}" aria-hidden="true"><path d="M12 2Q21 14 21 19A9 9 0 0 1 3 19Q3 14 12 2Z"/></svg>`).join('');
-  $('dm').textContent=c===0?'Cada cosa que apuntas es una gotita. Con una ya cuenta.':c<3?'Ya has sumado '+c+'. Con esto el día ya cuenta.':c<M?'Llevas '+c+'. Te estás cuidando mucho.':'¡Todas llenas! Qué forma de cuidarte.';
+  $('tune').hidden=!now;harmony(now,t);fit();
   $('tip').textContent='';$('tip').append(el('h3','Tu consejo de hoy'));advice().forEach(x=>$('tip').append(el('p',x)));
-  const N=$('nice');N.textContent='';Object.keys(items).filter(i=>items[i].kind==='day').sort().reverse().flatMap(i=>[items[i].thanks,items[i].hope]).filter(Boolean).slice(0,6).forEach(x=>N.append(el('p',x)));$('nicew').hidden=!N.children.length;
+  const N=$('nice');N.textContent='';Object.keys(items).filter(i=>items[i].kind==='day').sort().reverse().flatMap(i=>[items[i].proud,items[i].thanks,items[i].hope]).filter(Boolean).slice(0,6).forEach(x=>N.append(el('p',x)));$('nicew').hidden=!N.children.length;
   const cols=(id,k,max,f)=>{const C=$(id);C.textContent='';for(let j=6;j>=0;j--){const d=back(j),v=(items['d'+key(d)]||{})[k],r=el('div'),b=el('div',null,'b'),i=el('i');i.style.height=v==null?0:Math.min(100,(Array.isArray(v)?v.reduce((n,x)=>n+x.m,0):v)/max*100)+'%';b.append(i);r.append(el('b',v==null?'–':f(v)),b,el('span',j?d.toLocaleDateString('es-ES',{weekday:'short'}):'Hoy'));C.append(r)}};
   const st=[0,1,2,3,4,5,6].map(j=>(items['d'+key(back(j))]||{}).steps||0);cols('cs','sleep',10,num);cols('cm','sport',60,v=>v.reduce((n,x)=>n+x.m,0)+"'");cols('cp','steps',Math.max(g||0,1000,...st),v=>v>=1000?num(v/1000)+'k':num(v));
   ideas();tree();
